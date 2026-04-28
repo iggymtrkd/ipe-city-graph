@@ -1,0 +1,339 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Chakra+Petch:ital,wght@0,700;1,700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.55rem;
+    --background: 207 100% 9%;
+    --foreground: 150 14% 93%;
+    --card: 207 100% 13%;
+    --card-foreground: 150 14% 93%;
+    --popover: 207 100% 13%;
+    --popover-foreground: 150 14% 93%;
+    --primary: 82 69% 50%;
+    --primary-foreground: 207 100% 9%;
+    --secondary: 207 70% 19%;
+    --secondary-foreground: 150 14% 93%;
+    --muted: 207 58% 17%;
+    --muted-foreground: 215 18% 53%;
+    --accent: 207 100% 61%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 207 60% 21%;
+    --input: 207 60% 21%;
+    --ring: 82 69% 50%;
+    --scrollbar-track: rgba(255, 255, 255, 0.035);
+    --scrollbar-thumb: rgba(122, 231, 255, 0.18);
+    --scrollbar-thumb-hover: rgba(162, 215, 41, 0.28);
+    --scrollbar-thumb-active: rgba(162, 215, 41, 0.4);
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-family: "DM Sans", system-ui, sans-serif;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    min-width: 320px;
+    margin: 0;
+    background:
+      radial-gradient(circle at top, rgba(58, 165, 255, 0.16), transparent 24rem),
+      radial-gradient(circle at 15% 20%, rgba(162, 215, 41, 0.12), transparent 18rem),
+      linear-gradient(180deg, #021324 0%, #031a2c 38%, #031a2a 100%);
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+.heading {
+  font-family: "Chakra Petch", system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+@keyframes dashboard-scan {
+  0% { transform: translateY(-180%); }
+  100% { transform: translateY(420%); }
+}
+
+@keyframes city-graph-pulse {
+  0%, 100% { opacity: 0.6; r: 12; }
+  50% { opacity: 1; r: 16; }
+}
+
+@keyframes city-graph-zone {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes city-graph-flow {
+  0% { stroke-dashoffset: 20; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@layer components {
+  .hub-shell {
+    position: relative;
+    overflow: clip;
+  }
+
+  .hub-shell::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(122, 231, 255, 0.1), transparent 18rem),
+      radial-gradient(circle at 88% 8%, rgba(162, 215, 41, 0.08), transparent 22rem),
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: auto, auto, 4.5rem 4.5rem, 4.5rem 4.5rem;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 92%);
+    opacity: 0.6;
+  }
+
+  .hub-panel {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
+      rgba(2, 20, 36, 0.82);
+    border-radius: 0.95rem;
+    box-shadow:
+      0 22px 70px rgba(0, 0, 0, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(18px);
+  }
+
+  .hub-panel-muted {
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)),
+      rgba(4, 26, 45, 0.7);
+    border-radius: 0.8rem;
+    backdrop-filter: blur(14px);
+  }
+
+  .hub-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(122, 231, 255, 0.18);
+    background: rgba(7, 37, 61, 0.72);
+    border-radius: 9999px;
+    padding: 0.45rem 0.9rem;
+    color: rgba(239, 242, 241, 0.84);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .hub-spotlight {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+  }
+
+  .hub-spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at top right, rgba(122, 231, 255, 0.16), transparent 30%);
+  }
+
+  .future-panel-strong {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04)),
+      rgba(1, 12, 23, 0.72);
+    border-radius: 2.25rem;
+    padding: 1.5rem;
+    backdrop-filter: blur(24px);
+    box-shadow:
+      0 24px 80px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .city-graph-pin-pulse {
+    animation: city-graph-pulse 2.4s ease-in-out infinite;
+  }
+
+  .city-graph-zone-pulse {
+    animation: city-graph-zone 4s ease-in-out infinite;
+  }
+
+  .city-graph-edge-flow {
+    animation: city-graph-flow 1.8s linear infinite;
+  }
+}
+
+.city-graph-map-wrapper {
+  position: relative;
+  height: min(68vh, 680px);
+  min-height: 520px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.1rem;
+  background: #031526;
+}
+
+.city-graph-map-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(122, 231, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(122, 231, 255, 0.07) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.88), transparent 90%);
+}
+
+.city-graph-map-scanline {
+  position: absolute;
+  inset: 0;
+  z-index: 501;
+  height: 24px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(122, 231, 255, 0), rgba(122, 231, 255, 0.12), rgba(122, 231, 255, 0));
+  animation: dashboard-scan 8s linear infinite;
+  opacity: 0.4;
+}
+
+.city-graph-map-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 502;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(122, 231, 255, 0.16), transparent 26%),
+    radial-gradient(circle at 78% 74%, rgba(162, 215, 41, 0.16), transparent 24%),
+    linear-gradient(135deg, rgba(2, 38, 66, 0.1), rgba(58, 165, 255, 0.06) 52%, rgba(162, 215, 41, 0.06)),
+    linear-gradient(180deg, rgba(1, 17, 31, 0.08), rgba(1, 17, 31, 0.28));
+}
+
+.city-graph-leaflet-map,
+.city-graph-leaflet-map .leaflet-container {
+  background: #031526 !important;
+}
+
+.city-graph-marker-wrapper {
+  border: none !important;
+  background: none !important;
+}
+
+.city-graph-tooltip {
+  max-width: 260px !important;
+  padding: 10px 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 0.65rem !important;
+  background: rgba(4, 25, 43, 0.94) !important;
+  color: white !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(16px);
+}
+
+.city-graph-tooltip .leaflet-tooltip-tip {
+  display: none;
+}
+
+.city-graph-leaflet-map .leaflet-control-zoom {
+  z-index: 600 !important;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 0.9rem !important;
+}
+
+.city-graph-leaflet-map .leaflet-control-zoom a {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  background: rgba(4, 25, 43, 0.85) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(12px);
+}
+
+.city-graph-leaflet-map .leaflet-control-zoom a:hover {
+  background: rgba(4, 25, 43, 0.95) !important;
+  color: white !important;
+}
+
+body,
+.city-graph-detail-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+body::-webkit-scrollbar,
+.city-graph-detail-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+body::-webkit-scrollbar-track,
+.city-graph-detail-scroll::-webkit-scrollbar-track {
+  border-radius: 9999px;
+  background: linear-gradient(180deg, transparent, var(--scrollbar-track), transparent);
+}
+
+body::-webkit-scrollbar-thumb,
+.city-graph-detail-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background:
+    linear-gradient(180deg, rgba(122, 231, 255, 0.92), rgba(58, 165, 255, 0.72) 42%, rgba(162, 215, 41, 0.78));
+  background-clip: padding-box;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+body::-webkit-scrollbar-thumb:hover,
+.city-graph-detail-scroll::-webkit-scrollbar-thumb:hover {
+  background:
+    linear-gradient(180deg, rgba(162, 215, 41, 0.95), rgba(122, 231, 255, 0.82) 48%, rgba(58, 165, 255, 0.76));
+}
+
+body::-webkit-scrollbar-thumb:active,
+.city-graph-detail-scroll::-webkit-scrollbar-thumb:active {
+  background: var(--scrollbar-thumb-active);
+}
+
+@media (max-width: 640px) {
+  .city-graph-map-wrapper {
+    height: 70vh;
+    min-height: 460px;
+  }
+
+  .future-panel-strong {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    width: auto;
+    max-height: 56%;
+    border-radius: 1.35rem;
+    padding: 1rem;
+  }
+}
